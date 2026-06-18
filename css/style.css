@@ -1,0 +1,134 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f8f8f8;
+    color: #111111;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.container {
+    width: min(100%, 900px);
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2.2rem;
+}
+
+.left-panel,
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.left-panel h1 {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    line-height: 1.1;
+    color: #111111;
+}
+
+.left-panel p {
+    color: #333333;
+    line-height: 1.6;
+}
+
+#qrInput {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #ffffff;
+    color: #111111;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#qrInput::placeholder {
+    color: #888888;
+}
+
+#qrInput:focus {
+    border-color: #000000;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.06);
+}
+
+.btn {
+    padding: 1rem 1.8rem;
+    border: none;
+    border-radius: 999px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    max-width: fit-content;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.btn-full {
+    width: 100%;
+    max-width: 320px;
+}
+
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.right-panel.hidden {
+    display: none;
+}
+
+.qr-container {
+    width: 100%;
+    max-width: 320px;
+    min-height: 320px;
+    margin: 0 auto;
+    border: 1px solid #cccccc;
+    border-radius: 18px;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+}
+
+.qr-container img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+@media (max-width: 760px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+
+    .right-panel {
+        align-items: center;
+    }
+
+    .btn-full {
+        max-width: none;
+    }
+}
